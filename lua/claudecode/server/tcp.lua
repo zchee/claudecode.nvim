@@ -125,15 +125,16 @@ function M._handle_new_connection(server)
   -- Set up data handler
   client_tcp:read_start(function(err, data)
     if err then
+      local error_msg = "Client read error: " .. err
       -- ECONNRESET, EOF, EPIPE are expected when terminal closes - don't treat as errors
       if err:match("ECONNRESET") or err:match("EOF") or err:match("EPIPE") then
         if server.on_disconnect_cleanup then
           server.on_disconnect_cleanup(client, err)
         end
       else
-        server.on_error("Client read error: " .. err)
+        server.on_error(error_msg)
       end
-      M._disconnect_client(server, client, 1006, "Client read error: " .. err)
+      M._disconnect_client(server, client, 1006, error_msg)
       return
     end
 

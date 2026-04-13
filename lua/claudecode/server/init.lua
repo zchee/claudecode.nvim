@@ -78,8 +78,6 @@ function M.start(config, auth_token)
       end
     end,
     on_disconnect = function(client, code, reason)
-      -- Unbind client from session before removing
-      session_manager.unbind_client(client.id)
       logger.debug(
         "server",
         "WebSocket client disconnected:",
